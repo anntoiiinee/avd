@@ -175,6 +175,7 @@ Serial Number: DEADBEEFC0FFEW
   - [Switchport Validation](#switchport-validation)
 - [Routing](#routing)
   - [Service Routing Configuration BGP](#service-routing-configuration-bgp)
+  - [Service Routing Configuration Route-Map](#service-routing-configuration-route-map)
   - [Service Routing Protocols Model](#service-routing-protocols-model)
   - [VRRP](#vrrp)
   - [Virtual Router MAC Address](#virtual-router-mac-address)
@@ -8876,6 +8877,19 @@ BGP no equals default enabled
 ```eos
 !
 service routing configuration bgp no-equals-default
+```
+
+### Service Routing Configuration Route-Map
+
+| Setting | Value |
+| ------- | ----- |
+| Set operations sequential | True |
+| No set community explicit members | True |
+
+```eos
+!
+service routing configuration route-map set-operations sequential
+service routing configuration route-map no-set-community explicit-members
 ```
 
 ### Service Routing Protocols Model

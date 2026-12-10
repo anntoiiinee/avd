@@ -1,0 +1,19 @@
+{#
+ Copyright (c) 2026 Arista Networks, Inc.
+ Use of this source code is governed by the Apache License 2.0
+ that can be found in the LICENSE file.
+#}
+{# eos - service routing configuration route-map #}
+{% set service_routing_configuration_route_map_lines = [] %}
+{% if service_routing_configuration_route_map.set_operations_sequential is arista.avd.defined(true) %}
+{%     do service_routing_configuration_route_map_lines.append("service routing configuration route-map set-operations sequential") %}
+{% endif %}
+{% if service_routing_configuration_route_map.no_set_community_explicit_members is arista.avd.defined(true) %}
+{%     do service_routing_configuration_route_map_lines.append("service routing configuration route-map no-set-community explicit-members") %}
+{% endif %}
+{% if service_routing_configuration_route_map_lines | length > 0 %}
+!
+{%     for line in service_routing_configuration_route_map_lines %}
+{{ line }}
+{%     endfor %}
+{% endif %}

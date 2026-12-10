@@ -1,0 +1,22 @@
+{#
+ Copyright (c) 2026 Arista Networks, Inc.
+ Use of this source code is governed by the Apache License 2.0
+ that can be found in the LICENSE file.
+#}
+{# doc - service routing configuration route-map #}
+{% if service_routing_configuration_route_map is arista.avd.defined %}
+
+### Service Routing Configuration Route-Map
+
+| Setting | Value |
+| ------- | ----- |
+| Set operations sequential | {{ service_routing_configuration_route_map.set_operations_sequential | arista.avd.default(false) }} |
+| No set community explicit members | {{ service_routing_configuration_route_map.no_set_community_explicit_members | arista.avd.default(false) }} |
+{%     if service_routing_configuration_route_map.set_operations_sequential is arista.avd.defined(true)
+          or service_routing_configuration_route_map.no_set_community_explicit_members is arista.avd.defined(true) %}
+
+```eos
+{%         include 'eos/service-routing-configuration-route-map.j2' %}
+```
+{%     endif %}
+{% endif %}

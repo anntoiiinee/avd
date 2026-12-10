@@ -1076,6 +1076,12 @@ schemas/eos_config/docs/tables/router-traffic-engineering.md
 schemas/eos_config/docs/tables/service-routing-configuration-bgp.md
 --8<--
 
+### Service routing configuration route map
+
+--8<--
+schemas/eos_config/docs/tables/service-routing-configuration-route-map.md
+--8<--
+
 ### Service routing protocols model
 
 --8<--

@@ -81,6 +81,7 @@
   - [Switchport Port-security](#switchport-port-security)
 - [Routing](#routing)
   - [Service Routing Configuration BGP](#service-routing-configuration-bgp)
+  - [Service Routing Configuration Route-Map](#service-routing-configuration-route-map)
   - [Service Routing Protocols Model](#service-routing-protocols-model)
   - [IP Routing](#ip-routing)
   - [IPv6 Routing](#ipv6-routing)
@@ -1219,6 +1220,13 @@ BGP no equals default disabled
 
 ```eos
 ```
+
+### Service Routing Configuration Route-Map
+
+| Setting | Value |
+| ------- | ----- |
+| Set operations sequential | False |
+| No set community explicit members | False |
 
 ### Service Routing Protocols Model
 

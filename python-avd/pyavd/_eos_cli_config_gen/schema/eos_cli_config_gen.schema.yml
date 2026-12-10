@@ -23903,6 +23903,20 @@ keys:
     keys:
       no_equals_default:
         type: bool
+  service_routing_configuration_route_map:
+    type: dict
+    keys:
+      set_operations_sequential:
+        type: bool
+        description: 'Process the set operations of route-map clauses in sequence
+          order.
+
+          By default, EOS processes additions before deletions of cumulative path
+          attributes (`merged`).'
+      no_set_community_explicit_members:
+        type: bool
+        description: Make the `no set community ...` route-map command only remove
+          the specified communities.
   service_routing_protocols_model:
     type: str
     valid_values:

@@ -4,6 +4,7 @@
  that can be found in the LICENSE file.
 #}
 {% if service_routing_configuration_bgp is arista.avd.defined
+       or service_routing_configuration_route_map is arista.avd.defined
        or service_routing_protocols_model is arista.avd.defined
        or ip_virtual_router_mac_address is arista.avd.defined
        or ip_routing is arista.avd.defined
@@ -28,6 +29,7 @@
 ## Routing
 {## Service Routing Configuration #}
 {%     include 'documentation/service-routing-configuration-bgp.j2' %}
+{%     include 'documentation/service-routing-configuration-route-map.j2' %}
 {## Service Routing Protocols Model #}
 {%     include 'documentation/service-routing-protocols-model.j2' %}
 {## VRRP #}

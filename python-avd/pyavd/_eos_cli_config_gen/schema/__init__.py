@@ -73948,6 +73948,42 @@ class EosCliConfigGen(EosCliConfigGenRootModel):
 
                 """
 
+    class ServiceRoutingConfigurationRouteMap(AvdModel):
+        """Subclass of AvdModel."""
+
+        _fields: ClassVar[dict] = {"set_operations_sequential": {"type": bool}, "no_set_community_explicit_members": {"type": bool}}
+        set_operations_sequential: bool | None
+        """
+        Process the set operations of route-map clauses in sequence order.
+        By default, EOS processes
+        additions before deletions of cumulative path attributes (`merged`).
+        """
+        no_set_community_explicit_members: bool | None
+        """Make the `no set community ...` route-map command only remove the specified communities."""
+
+        if TYPE_CHECKING:
+
+            def __init__(
+                self,
+                *,
+                set_operations_sequential: bool | UndefinedType | None = Undefined,
+                no_set_community_explicit_members: bool | UndefinedType | None = Undefined,
+            ) -> None:
+                """
+                ServiceRoutingConfigurationRouteMap.
+
+
+                Subclass of AvdModel.
+
+                Args:
+                    set_operations_sequential:
+                       Process the set operations of route-map clauses in sequence order.
+                       By default, EOS processes
+                       additions before deletions of cumulative path attributes (`merged`).
+                    no_set_community_explicit_members: Make the `no set community ...` route-map command only remove the specified communities.
+
+                """
+
     ServiceRoutingProtocolsModel: TypeAlias = Literal["multi-agent", "ribd"]
 
     class ServiceUnsupportedTransceiver(AvdModel):
@@ -83130,6 +83166,7 @@ class EosCliConfigGen(EosCliConfigGenRootModel):
         "router_traffic_engineering": {"type": RouterTrafficEngineering},
         "schedule": {"type": Schedule},
         "service_routing_configuration_bgp": {"type": ServiceRoutingConfigurationBgp},
+        "service_routing_configuration_route_map": {"type": ServiceRoutingConfigurationRouteMap},
         "service_routing_protocols_model": {"type": str},
         "service_unsupported_transceiver": {"type": ServiceUnsupportedTransceiver},
         "sflow": {"type": Sflow},
@@ -83747,6 +83784,8 @@ class EosCliConfigGen(EosCliConfigGenRootModel):
     """
     service_routing_configuration_bgp: ServiceRoutingConfigurationBgp
     """Subclass of AvdModel."""
+    service_routing_configuration_route_map: ServiceRoutingConfigurationRouteMap
+    """Subclass of AvdModel."""
     service_routing_protocols_model: ServiceRoutingProtocolsModel | None
     service_unsupported_transceiver: ServiceUnsupportedTransceiver
     """Subclass of AvdModel."""
@@ -84018,6 +84057,7 @@ class EosCliConfigGen(EosCliConfigGenRootModel):
             router_traffic_engineering: RouterTrafficEngineering | UndefinedType = Undefined,
             schedule: Schedule | UndefinedType = Undefined,
             service_routing_configuration_bgp: ServiceRoutingConfigurationBgp | UndefinedType = Undefined,
+            service_routing_configuration_route_map: ServiceRoutingConfigurationRouteMap | UndefinedType = Undefined,
             service_routing_protocols_model: ServiceRoutingProtocolsModel | UndefinedType | None = Undefined,
             service_unsupported_transceiver: ServiceUnsupportedTransceiver | UndefinedType = Undefined,
             sflow: Sflow | UndefinedType = Undefined,
@@ -84418,6 +84458,7 @@ class EosCliConfigGen(EosCliConfigGenRootModel):
 
                    Subclass of AvdModel.
                 service_routing_configuration_bgp: Subclass of AvdModel.
+                service_routing_configuration_route_map: Subclass of AvdModel.
                 service_routing_protocols_model: service_routing_protocols_model
                 service_unsupported_transceiver: Subclass of AvdModel.
                 sflow: Subclass of AvdModel.
